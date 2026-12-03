@@ -30,10 +30,10 @@
     
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, 'Segoe UI', sans-serif; }
-        body { color: #2c3e50; line-height: 1.6; background-color: #f4f7f9; -webkit-text-size-adjust: 100%; }
+        body { color: #2c3e50; line-height: 1.6; background-color: #f4f7f9; -webkit-text-size-adjust: 100%; overflow-x: hidden; /* Запрет горизонтального скролла всей страницы */ }
         .container { width: 92%; max-width: 1200px; margin: 0 auto; }
         
-        header { background: #0f2340; color: #fff; padding: 15px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 15px rgba(0,0,0,0.15); border-bottom: 3px solid #3182ce; }
+        header { background: #0f2340; color: #fff; padding: 15px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 3px 15px rgba(0,0,0,0.15); border-bottom: 3px solid #3182ce; width: 100%; }
         .header-box { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
         .logo-text { font-size: 20px; font-weight: bold; text-transform: uppercase; color: #fff; text-decoration: none; }
         .logo-text span { color: #3182ce; }
@@ -62,13 +62,14 @@
         .demo-box p { font-size: 14px; margin-bottom: 15px; color: #14532d; text-align: left; }
         .demo-heading { font-weight: bold; color: #166534; margin: 20px 0 10px; font-size: 15px; }
         
-        /* Стили для таблиц */
-        .demo-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 13px; background: #fff; margin-bottom: 15px; }
+        /* Контейнер для прокрутки таблиц на телефоне */
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 15px; }
+        
+        .demo-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; min-width: 600px; /* Минимальная ширина, чтобы текст не сжимался */ }
         .demo-table th, .demo-table td { border: 1px solid #d1d5db; padding: 8px; text-align: left; }
         .demo-table th { background: #dcfce7; color: #166534; font-weight: bold; }
         
         .note-italic { font-size: 13px; color: #15803d; font-style: italic; margin-top: 10px; }
-        
         .sources-line { margin-top: 20px; padding-top: 15px; border-top: 1px dashed #bbf7d0; font-size: 12px; color: #4b5563; }
 
         /* Блок покупки */
@@ -85,7 +86,7 @@
         
         .buy-note { font-size: 12px; color: #718096; margin-top: 15px; text-align: left; line-height: 1.4; }
 
-        footer { background: #0f2340; color: #a0aec0; padding: 30px 0; text-align: center; font-size: 13px; border-top: 3px solid #3182ce; }
+        footer { background: #0f2340; color: #a0aec0; padding: 30px 0; text-align: center; font-size: 13px; border-top: 3px solid #3182ce; width: 100%; }
         
         @media (max-width: 900px) {
             .report-grid { grid-template-columns: 1fr; }
@@ -153,121 +154,130 @@
                         <p>Ключевая ставка Банка России — <strong>14,00%</strong> годовых. Индекс цен производителей в строительстве (ИЦПС) — <strong>+11,8% г/г</strong>. Рост стоимости инженерного и котельного оборудования — <strong>+13,5% … +24,0% г/г</strong> (по данным ФГИС ЦС Минстроя РФ). Наибольший рост зафиксирован по насосным группам, автоматике безопасности, теплообменникам и водогрейным котлам большой мощности.</p>
 
                         <div class="demo-heading">Раздел 3. Удельная стоимость строительства «под ключ» (IV кв. 2026, с НДС):</div>
-                        <table class="demo-table">
-                            <tr>
-                                <th>Тип объекта</th>
-                                <th>Удельная стоимость</th>
-                                <th>Единица измерения</th>
-                            </tr>
-                            <tr>
-                                <td>Общеобразовательные школы (550–1500 мест)</td>
-                                <td>1,45 – 2,15 млн ₽</td>
-                                <td>на 1 ученическое место</td>
-                            </tr>
-                            <tr>
-                                <td>Дошкольные образовательные учреждения (120–340 мест)</td>
-                                <td>1,30 – 1,85 млн ₽</td>
-                                <td>на 1 место</td>
-                            </tr>
-                            <tr>
-                                <td>ФАПы и амбулатории</td>
-                                <td>115 000 – 165 000 ₽</td>
-                                <td>за 1 кв. м</td>
-                            </tr>
-                            <tr>
-                                <td>Сельские дома культуры (СДК)</td>
-                                <td>82 000 – 118 000 ₽</td>
-                                <td>за 1 кв. м</td>
-                            </tr>
-                            <tr>
-                                <td>БМК газовые (1,0–10,0 МВт)</td>
-                                <td>12,5 – 22,0 млн ₽</td>
-                                <td>за 1 МВт</td>
-                            </tr>
-                            <tr>
-                                <td>Стационарные котельные (5,0–30,0+ МВт)</td>
-                                <td>18,0 – 32,0 млн ₽</td>
-                                <td>за 1 МВт</td>
-                            </tr>
-                            <tr>
-                                <td>Водозаборные узлы (ВЗУ) с водоподготовкой</td>
-                                <td>45 000 – 95 000 ₽</td>
-                                <td>за 1 куб. м/сутки</td>
-                            </tr>
-                            <tr>
-                                <td>Трансформаторные подстанции (БКТП/КТП 10(6)/0,4 кВ)</td>
-                                <td>6 500 – 14 000 ₽</td>
-                                <td>за 1 кВА</td>
-                            </tr>
-                        </table>
+                        <!-- Обертка для таблицы с прокруткой -->
+                        <div class="table-wrap">
+                            <table class="demo-table">
+                                <tr>
+                                    <th>Тип объекта</th>
+                                    <th>Удельная стоимость</th>
+                                    <th>Единица измерения</th>
+                                </tr>
+                                <tr>
+                                    <td>Общеобразовательные школы (550–1500 мест)</td>
+                                    <td>1,45 – 2,15 млн ₽</td>
+                                    <td>на 1 ученическое место</td>
+                                </tr>
+                                <tr>
+                                    <td>Дошкольные образовательные учреждения (120–340 мест)</td>
+                                    <td>1,30 – 1,85 млн ₽</td>
+                                    <td>на 1 место</td>
+                                </tr>
+                                <tr>
+                                    <td>ФАПы и амбулатории</td>
+                                    <td>115 000 – 165 000 ₽</td>
+                                    <td>за 1 кв. м</td>
+                                </tr>
+                                <tr>
+                                    <td>Сельские дома культуры (СДК)</td>
+                                    <td>82 000 – 118 000 ₽</td>
+                                    <td>за 1 кв. м</td>
+                                </tr>
+                                <tr>
+                                    <td>БМК газовые (1,0–10,0 МВт)</td>
+                                    <td>12,5 – 22,0 млн ₽</td>
+                                    <td>за 1 МВт</td>
+                                </tr>
+                                <tr>
+                                    <td>Стационарные котельные (5,0–30,0+ МВт)</td>
+                                    <td>18,0 – 32,0 млн ₽</td>
+                                    <td>за 1 МВт</td>
+                                </tr>
+                                <tr>
+                                    <td>Водозаборные узлы (ВЗУ) с водоподготовкой</td>
+                                    <td>45 000 – 95 000 ₽</td>
+                                    <td>за 1 куб. м/сутки</td>
+                                </tr>
+                                <tr>
+                                    <td>Трансформаторные подстанции (БКТП/КТП 10(6)/0,4 кВ)</td>
+                                    <td>6 500 – 14 000 ₽</td>
+                                    <td>за 1 кВА</td>
+                                </tr>
+                            </table>
+                        </div>
 
                         <div class="demo-heading">Раздел 4. Матрица территориальных коэффициентов по Республике Татарстан (выдержка из Таблицы 4.2):</div>
-                        <table class="demo-table">
-                            <tr>
-                                <th>Кластер / Территория РТ</th>
-                                <th>Клог (удорожание СМР)</th>
-                                <th>Ивнеш (внешнее устаревание)</th>
-                                <th>Срок экспозиции</th>
-                            </tr>
-                            <tr>
-                                <td>Кластер 1: г. Казань и ближний пригород</td>
-                                <td>1,00 (база)</td>
-                                <td>0% – 10%</td>
-                                <td>9 – 15 мес.</td>
-                            </tr>
-                            <tr>
-                                <td>Кластер 2: Камская агломерация и Юго-Восток (Челны, Нижнекамск, Альметьевск, Елабуга)</td>
-                                <td>0,98 – 1,02</td>
-                                <td>5% – 15%</td>
-                                <td>12 – 18 мес.</td>
-                            </tr>
-                            <tr>
-                                <td>Кластер 3: Малые города и райцентры РТ (Чистополь, Буинск, Арск, Тетюши, Нурлат, Заинск и др.)</td>
-                                <td>1,04 – 1,08</td>
-                                <td>20% – 40%</td>
-                                <td>18 – 30 мес.</td>
-                            </tr>
-                            <tr>
-                                <td>Кластер 4: Сельские поселения и удалённые деревни РТ</td>
-                                <td>1,07 – 1,12</td>
-                                <td>35% – 65%</td>
-                                <td>24 – 36+ мес.</td>
-                            </tr>
-                        </table>
+                        <!-- Обертка для таблицы с прокруткой -->
+                        <div class="table-wrap">
+                            <table class="demo-table">
+                                <tr>
+                                    <th>Кластер / Территория РТ</th>
+                                    <th>Клог (удорожание СМР)</th>
+                                    <th>Ивнеш (внешнее устаревание)</th>
+                                    <th>Срок экспозиции</th>
+                                </tr>
+                                <tr>
+                                    <td>Кластер 1: г. Казань и ближний пригород</td>
+                                    <td>1,00 (база)</td>
+                                    <td>0% – 10%</td>
+                                    <td>9 – 15 мес.</td>
+                                </tr>
+                                <tr>
+                                    <td>Кластер 2: Камская агломерация и Юго-Восток (Челны, Нижнекамск, Альметьевск, Елабуга)</td>
+                                    <td>0,98 – 1,02</td>
+                                    <td>5% – 15%</td>
+                                    <td>12 – 18 мес.</td>
+                                </tr>
+                                <tr>
+                                    <td>Кластер 3: Малые города и райцентры РТ (Чистополь, Буинск, Арск, Тетюши, Нурлат, Заинск и др.)</td>
+                                    <td>1,04 – 1,08</td>
+                                    <td>20% – 40%</td>
+                                    <td>18 – 30 мес.</td>
+                                </tr>
+                                <tr>
+                                    <td>Кластер 4: Сельские поселения и удалённые деревни РТ</td>
+                                    <td>1,07 – 1,12</td>
+                                    <td>35% – 65%</td>
+                                    <td>24 – 36+ мес.</td>
+                                </tr>
+                            </table>
+                        </div>
 
                         <div class="demo-heading">Раздел 5. Нормативные сроки службы по группам капитальности (выдержка из Таблицы 5.2):</div>
-                        <table class="demo-table">
-                            <tr>
-                                <th>Группа капитальности</th>
-                                <th>Типовые объекты сегмента</th>
-                                <th>Нормативный срок службы (Тнорм), лет</th>
-                                <th>Ежегодный физ. износ (линейный), %/год</th>
-                            </tr>
-                            <tr>
-                                <td>I группа (особо капитальные)</td>
-                                <td>Современные школы после 2010 г., крупные больничные комплексы, главные корпуса ТЭЦ</td>
-                                <td>100 – 125</td>
-                                <td>0,8% – 1,0%</td>
-                            </tr>
-                            <tr>
-                                <td>II группа</td>
-                                <td>Типовые советские школы и ДОУ (1960–1990), стационарные районные котельные, здания ВЗУ</td>
-                                <td>80 – 100</td>
-                                <td>1,0% – 1,25%</td>
-                            </tr>
-                            <tr>
-                                <td>III группа</td>
-                                <td>Сельские школы, ФАПы, быстровозводимые котельные, БКТП</td>
-                                <td>50 – 75</td>
-                                <td>1,33% – 2,0%</td>
-                            </tr>
-                            <tr>
-                                <td>IV группа</td>
-                                <td>БМК, деревянные сельские клубы, малокомплектные школы</td>
-                                <td>20 – 30</td>
-                                <td>3,33% – 5,0%</td>
-                            </tr>
-                        </table>
+                        <!-- Обертка для таблицы с прокруткой -->
+                        <div class="table-wrap">
+                            <table class="demo-table">
+                                <tr>
+                                    <th>Группа капитальности</th>
+                                    <th>Типовые объекты сегмента</th>
+                                    <th>Нормативный срок службы (Тнорм), лет</th>
+                                    <th>Ежегодный физ. износ (линейный), %/год</th>
+                                </tr>
+                                <tr>
+                                    <td>I группа (особо капитальные)</td>
+                                    <td>Современные школы после 2010 г., крупные больничные комплексы, главные корпуса ТЭЦ</td>
+                                    <td>100 – 125</td>
+                                    <td>0,8% – 1,0%</td>
+                                </tr>
+                                <tr>
+                                    <td>II группа</td>
+                                    <td>Типовые советские школы и ДОУ (1960–1990), стационарные районные котельные, здания ВЗУ</td>
+                                    <td>80 – 100</td>
+                                    <td>1,0% – 1,25%</td>
+                                </tr>
+                                <tr>
+                                    <td>III группа</td>
+                                    <td>Сельские школы, ФАПы, быстровозводимые котельные, БКТП</td>
+                                    <td>50 – 75</td>
+                                    <td>1,33% – 2,0%</td>
+                                </tr>
+                                <tr>
+                                    <td>IV группа</td>
+                                    <td>БМК, деревянные сельские клубы, малокомплектные школы</td>
+                                    <td>20 – 30</td>
+                                    <td>3,33% – 5,0%</td>
+                                </tr>
+                            </table>
+                        </div>
                         
                         <p class="note-italic">* Полные таблицы поправочных коэффициентов (Ктип по котельным, Ифункц, матрица территориальных переходов), обоснование расчёта Клог и Ивнеш, а также список источников доступны в платной версии.</p>
 
